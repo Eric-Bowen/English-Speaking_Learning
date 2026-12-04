@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅游英语词汇练习</title>
+<style>
+  :root {
+    --bg: #f7f2ea;
+    --card: #fffdfa;
+    --text: #2d2a26;
+    --muted: #6f675c;
+    --accent: #d9701e;
+    --accent-dark: #b95a12;
+    --accent-soft: #fbead9;
+    --border: #e8dfd2;
+    --green: #1e8e4e;
+    --red: #c8382f;
+    --green-bg: #eaf6ef;
+    --red-bg: #fbeceb;
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  /* 主容器：移动端优先，宽度随屏幕流动，电脑端最大约 1100px 居中 */
+  .app {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 16px 36px;
+  }
+
+  /* ---------- 首页 ---------- */
+  .home {
+    text-align: center;
+    padding-top: clamp(24px, 6vh, 64px);
+  }
+
+  .home h1 {
+    font-size: clamp(1.6rem, 1.25rem + 1.6vw, 2.2rem);
+    margin: 0 0 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .home .subtitle {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 0 0 28px;
+    font-weight: 600;
+  }
+
+  .home .desc {
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+  }
+
+  .home .meta {
+    color: var(--muted);
+    margin: 0 0 28px;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- 通用按钮 ---------- */
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 13px 40px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(217, 112, 30, 0.28);
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--text);
+    padding: 12px 30px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .btn-secondary:hover { background: #f4eee5; }
+
+  /* ---------- 练习页 ---------- */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 14px;
+    max-width: 820px;
+    margin: 0 auto;
+    box-shadow: 0 6px 22px rgba(80, 60, 30, 0.08);
+  }
+
+  .progress-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: #ece4d8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    width: 0;
+    transition: width 0.3s ease;
+  }
+
+  .image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3ede3;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .image-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .image-fallback {
+    color: var(--muted);
+    font-size: 0.95rem;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .sentence {
+    font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+    line-height: 1.75;
+    margin: 0 0 6px;
+  }
+  .blank {
+    display: inline-block;
+    width: clamp(96px, 26vw, 130px);
+    border-bottom: 1.5px solid var(--text);
+    margin: 0 8px;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+  .blank.filled {
+    width: auto;
+    padding: 0 10px;
+    color: var(--accent-dark);
+    font-weight: 700;
+    border-bottom-color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px 4px 0 0;
+  }
+  .sentence strong.word {
+    color: var(--accent-dark);
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 18px;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .option:hover:not(:disabled) { border-color: var(--accent); background: #fffaf4; }
+  .option:disabled { cursor: default; }
+
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .option.correct::after { content: "  ✓"; font-weight: 700; }
+
+  .option.wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .option.wrong::after { content: "  ✗"; font-weight: 700; }
+
+  .feedback { margin-top: 18px; }
+
+  .feedback-wrong {
+    color: var(--red);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .answer-panel {
+    background: var(--accent-soft);
+    border: 1px solid #f0d7ba;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.98rem;
+  }
+  .answer-word {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .answer-word .phonetic { font-weight: 500; color: var(--muted); font-size: 1rem; }
+  .answer-word .pos { font-style: italic; color: var(--muted); font-size: 0.95rem; }
+  .answer-meaning { color: var(--accent-dark); font-weight: 600; margin-bottom: 10px; }
+  .answer-sentence { margin-bottom: 4px; }
+  .answer-translation { color: var(--muted); margin-bottom: 0; }
+  .answer-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e5c8a4;
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+
+  .next-wrap { text-align: center; margin-top: 18px; }
+  #btn-next { width: 100%; }
+
+  /* ---------- 结果页（移动端优先：统计卡片纵向排列） ---------- */
+  .result {
+    text-align: center;
+    padding-top: clamp(24px, 5vh, 56px);
+  }
+  .result h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 1.9rem);
+    margin: 0 0 6px;
+  }
+  .result .lead {
+    color: var(--muted);
+    margin: 0 0 28px;
+  }
+  .score-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .score-item {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 24px;
+  }
+  .score-num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  .score-label { color: var(--muted); font-size: 0.9rem; }
+
+  .wrong-list {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 14px;
+    max-width: 820px;
+    margin: 0 auto 28px;
+  }
+  .wrong-list h3 { margin: 0 0 10px; font-size: 1rem; }
+  .wrong-list ul { margin: 0; padding-left: 20px; }
+  .wrong-list li { margin-bottom: 6px; }
+  .wrong-list .w-word { font-weight: 700; }
+  .wrong-list .w-pos { color: var(--muted); font-style: italic; margin: 0 4px; }
+  .wrong-list .w-meaning { color: var(--accent-dark); }
+  .all-correct {
+    color: var(--green);
+    font-weight: 600;
+    text-align: center;
+    margin: 6px 0;
+  }
+
+  .result-btns {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .result-btns button { width: 100%; }
+
+  /* ---------- 响应式：平板（≥768px） ---------- */
+  @media (min-width: 768px) {
+    .app { padding: 28px 24px 44px; }
+    .quiz-card { padding: 24px 22px; }
+    .image-wrap { margin-bottom: 20px; }
+    .answer-panel { padding: 16px 18px; }
+    .options { grid-template-columns: 1fr 1fr; }
+    #btn-next { width: auto; min-width: 280px; }
+    .score-box { flex-direction: row; gap: 16px; }
+    .score-item { width: auto; max-width: none; padding: 20px 34px; min-width: 150px; }
+    .wrong-list { padding: 18px 20px; }
+    .result-btns {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: none;
+    }
+    .result-btns button { width: auto; }
+  }
+
+  /* ---------- 响应式：电脑（≥1024px） ---------- */
+  @media (min-width: 1024px) {
+    .app { padding: 32px 32px 48px; }
+    .quiz-card { padding: 28px 26px; }
+  }
+
+  /* ---------- 手机横屏等矮屏：压缩顶部留白，内容自然向下展开 ---------- */
+  @media (max-height: 500px) {
+    .home { padding-top: 16px; }
+    .result { padding-top: 16px; }
+  }
+
+  /* ---------- 学生编号登记弹窗 ---------- */
+  .reg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(45, 42, 38, 0.5);
+  }
+
+  .reg-dialog {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 14px 42px rgba(80, 60, 30, 0.28);
+  }
+
+  .reg-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+  }
+
+  .reg-desc {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+  }
+
+  .reg-input {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    text-align: center;
+    color: var(--text);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .reg-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .reg-hint {
+    margin: 10px 0 4px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .reg-error {
+    min-height: 1.2em;
+    margin: 4px 0 12px;
+    color: var(--red);
+    font-size: 0.9rem;
+  }
+
+  .reg-submit {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  /* ---------- 当前编号状态条 ---------- */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    max-width: 820px;
+    margin: 4px auto 0;
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .status-bar strong { color: var(--accent-dark); }
+
+  .switch-link {
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    min-height: 0;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .switch-link:hover { color: var(--accent-dark); }
+
+  /* ---------- 管理员入口 ---------- */
+  .admin-entry {
+    margin-top: 36px;
+    text-align: center;
+  }
+  .admin-link {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    min-height: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .admin-link:hover { color: var(--accent); }
+
+  .admin-dialog { max-width: 440px; }
+
+  .admin-summary {
+    text-align: left;
+    background: var(--accent-soft);
+    border: 1px solid #f0d7ba;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+  }
+  .admin-summary .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .admin-summary .row:last-child { margin-bottom: 0; }
+
+  .admin-btns { display: flex; flex-direction: column; gap: 10px; }
+  .admin-btns button { width: 100%; }
+</style>
+<link rel="stylesheet" href="/practice.css">
+</head>
+<body class="auth-pending">
+<nav id="ep-nav" aria-label="练习导航"></nav>
+  <div class="app" id="app">
+
+    <!-- 当前编号状态条 -->
+
+    <!-- 首页 -->
+    <section id="page-home" class="home">
+      <h1>旅游英语词汇练习</h1>
+      <p class="subtitle">Tourism English Vocabulary Practice</p>
+      <p class="desc">看图片，读情境，选择最合适的英语词汇。</p>
+      <p class="meta">10个核心词汇 · 旅游与文化情境 · 支持答错重试</p>
+      <button id="btn-start" class="btn-primary" type="button">开始练习</button>
+      <p class="admin-entry"><button id="btn-admin" type="button" class="admin-link">管理员入口</button></p>
+    </section>
+
+    <!-- 练习页 -->
+    <section id="page-quiz" hidden>
+      <div class="quiz-card">
+        <div class="progress-text" id="progress-text">第1题 / 共10题</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="image-wrap">
+          <img id="q-image" alt="">
+          <div class="image-fallback" id="image-fallback" hidden>图片暂不可用</div>
+        </div>
+
+        <p class="sentence" id="q-sentence"></p>
+        <p class="hint">结合图片与句子，选择最合适的词汇。</p>
+
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="next-wrap">
+          <button id="btn-next" class="btn-primary" type="button" hidden>下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="page-result" class="result" hidden>
+      <h2>练习完成！</h2>
+      <p class="lead">你已完成10个旅游英语词汇的情境练习。</p>
+
+      <div class="score-box">
+        <div class="score-item">
+          <span class="score-num" id="score-correct">0 / 10</span>
+          <span class="score-label">首次答对题数</span>
+        </div>
+        <div class="score-item">
+          <span class="score-num" id="score-rate">0%</span>
+          <span class="score-label">首次正确率</span>
+        </div>
+      </div>
+
+      <div class="wrong-list" id="wrong-list"></div>
+
+      <div class="result-btns">
+        <button id="btn-restart" class="btn-primary" type="button">重新练习</button>
+        <button id="btn-home" class="btn-secondary" type="button">返回首页</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 管理员登录弹窗 -->
+  <div class="reg-overlay" id="admin-overlay" hidden>
+    <div class="reg-dialog admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <h2 id="admin-title">管理员登录</h2>
+      <p class="reg-desc">请输入管理员密码以查看和下载数据。</p>
+      <input id="admin-password" class="reg-input" type="password"
+             autocomplete="current-password" placeholder="管理员密码" aria-label="管理员密码">
+      <p class="reg-error" id="admin-error" aria-live="polite"></p>
+      <button id="admin-login" type="button" class="btn-primary reg-submit">登录</button>
+      <button id="admin-cancel" type="button" class="btn-secondary reg-submit">取消</button>
+    </div>
+  </div>
+
+  <!-- 后台数据面板 -->
+  <div class="reg-overlay" id="admin-panel-overlay" hidden>
+    <div class="reg-dialog admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
+      <h2 id="admin-panel-title">后台数据</h2>
+      <div class="admin-summary" id="admin-summary">加载中…</div>
+      <div class="admin-btns">
+        <button id="admin-download" type="button" class="btn-primary">下载全部记录 (Excel)</button>
+        <a href="/admin/" class="btn-secondary" style="text-align:center;text-decoration:none;">打开学生数据管理页面</a>
+        <button id="admin-refresh" type="button" class="btn-secondary">刷新数据</button>
+        <button id="admin-close-panel" type="button" class="btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+<script src="/telemetry.js?v=3"></script>
+<script src="/auth.js?v=3"></script>
+<script src="/alignment.js?v=3"></script>
+<script src="/speech.js?v=3"></script>
+<script>
+(function () {
+  "use strict";
+
+  var questions = [
+    {
+      id: 1, image: "./elevator.png", imageAlt: "酒店走廊里的电梯大堂，一位客人拉着行李箱走向电梯",
+      word: "elevator", phonetic: "[ˈelɪveɪtə(r)]", partOfSpeech: "n.", meaning: "电梯",
+      sentence: "Your room is on the third floor, and you will need to use your key card in the ______.",
+      translation: "您的房间在三楼，乘电梯时需要用您的房卡。",
+      distractors: ["staircase", "corridor", "lobby"],
+      note: ""
+    },
+    {
+      id: 2, image: "./basement.png", imageAlt: "酒店地下一层的健身房与桑拿房，标牌写着“酒店地下层 健身房”",
+      word: "basement", phonetic: "[ˈbeɪsmənt]", partOfSpeech: "n.", meaning: "地下室",
+      sentence: "You can find them on the second ______ floor.",
+      translation: "您可以在负二层找到它们。",
+      distractors: ["upper", "ground", "top"],
+      note: "second basement floor 指地下二层（B2）；句中的 them 指上一句提到的健身房和桑拿房。"
+    },
+    {
+      id: 3, image: "./buffet.png", imageAlt: "餐厅里摆满热菜、面包和饮品的自助餐台，服务人员正在备餐",
+      word: "buffet", phonetic: "[ˈbʊfeɪ]", partOfSpeech: "n.", meaning: "自助餐",
+      sentence: "You will have access to a full ______ table, as well as special coffee and tea selections.",
+      translation: "您可以使用整桌自助餐，还有精选的特色咖啡和茶。",
+      distractors: ["banquet", "dinner", "counter"],
+      note: "buffet 指客人自取食物的自助餐；a full buffet table 指摆满自助菜品的餐台。"
+    },
+    {
+      id: 4, image: "./signature.png", imageAlt: "前台员工在柜台前递笔，客人正在入住登记表上签名",
+      word: "signature", phonetic: "[ˈsɪɡnətʃə(r)]", partOfSpeech: "n.", meaning: "签名；签字",
+      sentence: "And we need the lady's last name, first name, date of birth, and your ______.",
+      translation: "我们还需要这位女士的姓、名、出生日期，以及您的签名。",
+      distractors: ["address", "arrival date", "contact number"],
+      note: ""
+    },
+    {
+      id: 5, image: "./reservation.png", imageAlt: "前台接待员在柜台与客人确认预订，桌面立牌写着“办理预订入住”",
+      word: "reservation", phonetic: "[ˌrezəˈveɪʃn]", partOfSpeech: "n.", meaning: "预订；预约",
+      sentence: "Good afternoon. We'd like to check in. I have a ______ for this evening.",
+      translation: "下午好，我们想办理入住。我预订了今晚的房间。",
+      distractors: ["meeting", "complaint", "enquiry"],
+      note: "check in 指办理入住；have a reservation for... 指预订了某个时段的房间。"
+    },
+    {
+      id: 6, image: "./membership.png", imageAlt: "前台员工向客人递上会员卡，桌上立牌写着“VIP Membership Benefits”",
+      word: "membership", phonetic: "[ˈmembəʃɪp]", partOfSpeech: "n.", meaning: "会员资格",
+      sentence: "As you have the ______, your address is already in our system.",
+      translation: "因为您是我们的会员，您的地址已经在我们系统里了。",
+      distractors: ["licence", "insurance", "visa"],
+      note: ""
+    },
+    {
+      id: 7, image: "./queen-bed.png", imageAlt: "酒店客房内一张铺着白色床品的大床，服务员站在一旁介绍房间",
+      word: "queen bed", phonetic: "[kwiːn bed]", partOfSpeech: "", meaning: "大号床",
+      sentence: "You have a reservation for a ______ standard room, and you are staying for one night with us, right?",
+      translation: "您预订的是一间大床标准间，住一晚，对吗？",
+      distractors: ["twin bed", "bunk bed", "sofa bed"],
+      note: "queen bed 指宽约 1.5 米的大号双人床，比 king bed 窄。"
+    },
+    {
+      id: 8, image: "./prepay.png", imageAlt: "客人在前台刷卡预付房费，柜台立牌写着“预付窗口”",
+      word: "prepay", phonetic: "[ˌpriːˈpeɪ]", partOfSpeech: "v.", meaning: "预付；提前缴纳",
+      sentence: "The room is already ______.",
+      answerForm: "prepaid",
+      translation: "房费已经预付了。",
+      distractors: ["refund", "cancel", "postpone"],
+      note: "prepay 指在入住前先付款；本句是完成状态，填空后要用过去分词 prepaid。"
+    },
+    {
+      id: 9, image: "./sauna.png", imageAlt: "玻璃门内的木质桑拿房，设有多层长条木凳和桑拿炉",
+      word: "sauna", phonetic: "[ˈsɔːnə]", partOfSpeech: "n.", meaning: "桑拿浴；蒸汽浴",
+      sentence: "And we also have a gym and ______, both of which are free of charge.",
+      translation: "我们还有健身房和桑拿房，两者都可以免费使用。",
+      distractors: ["lounge", "terrace", "ballroom"],
+      note: ""
+    },
+    {
+      id: 10, image: "./a-la-carte.png", imageAlt: "餐厅服务员手持菜单向餐桌旁的客人介绍菜品",
+      word: "a la carte", phonetic: "[ˌɑː lɑː ˈkɑːt]", partOfSpeech: "adj.", meaning: "按菜单点菜",
+      sentence: "Additionally, as you can see at the bottom of the list, there is an ______ menu.",
+      translation: "另外，如您在列表底部所见，还有一份单点菜单。",
+      distractors: ["all-inclusive", "evening", "express"],
+      note: "a la carte 指按菜单逐道点菜、每道菜单独计价，与 set menu（套餐）相对。"
+    }
+  ];
+
+  var el = {
+    home: document.getElementById("page-home"),
+    quiz: document.getElementById("page-quiz"),
+    result: document.getElementById("page-result"),
+    progressText: document.getElementById("progress-text"),
+    progressFill: document.getElementById("progress-fill"),
+    image: document.getElementById("q-image"),
+    imageFallback: document.getElementById("image-fallback"),
+    sentence: document.getElementById("q-sentence"),
+    options: document.getElementById("options"),
+    feedback: document.getElementById("feedback"),
+    btnNext: document.getElementById("btn-next"),
+    btnStart: document.getElementById("btn-start"),
+    btnRestart: document.getElementById("btn-restart"),
+    btnHome: document.getElementById("btn-home"),
+    scoreCorrect: document.getElementById("score-correct"),
+    scoreRate: document.getElementById("score-rate"),
+    wrongList: document.getElementById("wrong-list")
+  };
+
+  var currentIndex = 0;
+  var firstTryCorrect = 0;
+  var wrongWords = [];
+  var round = [];        // 每轮每题的状态：options(已打乱), hasErred
+  var currentAnswered = false;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function logEvent(type, details) {
+    try {
+      if (typeof window.recordEvent === "function") {
+        window.recordEvent(type, details);
+      }
+    } catch (e) {}
+  }
+
+  function showPage(page) {
+    if (window.SpeechPractice) SpeechPractice.disposeAll();
+    el.home.hidden = page !== "home";
+    el.quiz.hidden = page !== "quiz";
+    el.result.hidden = page !== "result";
+  }
+
+  function resetRound() {
+    currentIndex = 0;
+    firstTryCorrect = 0;
+    wrongWords = [];
+    round = questions.map(function (q) {
+      return { options: shuffle([q.word].concat(q.distractors)), hasErred: false };
+    });
+  }
+
+  function startQuiz() {
+    resetRound();
+    showPage("quiz");
+    renderQuestion();
+  }
+
+  function sentenceHtml(sentence, word) {
+    var parts = sentence.split("______");
+    var html = "";
+    for (var i = 0; i < parts.length; i++) {
+      html += parts[i];
+      if (i < parts.length - 1) {
+        if (word) {
+          html += '<span class="blank filled">' + word + '</span>';
+        } else {
+          html += '<span class="blank"></span>';
+        }
+      }
+    }
+    return html;
+  }
+
+  function renderQuestion() {
+    if (window.SpeechPractice) SpeechPractice.disposeAll();
+    var q = questions[currentIndex];
+    currentAnswered = false;
+
+    el.progressText.textContent = "第" + (currentIndex + 1) + "题 / 共" + questions.length + "题";
+    el.progressFill.style.width = ((currentIndex + 1) / questions.length * 100) + "%";
+
+    // 图片
+    el.imageFallback.hidden = true;
+    el.image.hidden = false;
+    el.image.alt = q.imageAlt;
+    el.image.onerror = function () {
+      el.image.hidden = true;
+      el.imageFallback.hidden = false;
+    };
+    el.image.src = q.image;
+
+    // 句子（空缺）
+    el.sentence.innerHTML = sentenceHtml(q.sentence, null);
+
+    // 选项
+    el.options.innerHTML = "";
+    round[currentIndex].options.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option";
+      b.textContent = opt;
+      b.addEventListener("click", function () { onOptionClick(b, opt); });
+      el.options.appendChild(b);
+    });
+
+    // 反馈与按钮
+    el.feedback.innerHTML = "";
+    el.btnNext.hidden = true;
+    el.btnNext.textContent = (currentIndex < questions.length - 1) ? "下一题" : "查看学习成果";
+  }
+
+  function onOptionClick(btn, opt) {
+    if (currentAnswered) { return; }
+    var q = questions[currentIndex];
+    var rs = round[currentIndex];
+
+    if (opt === q.word) {
+      // 答对
+      currentAnswered = true;
+      var firstTry = !rs.hasErred;
+      if (firstTry) { firstTryCorrect++; }
+
+      logEvent("question_answer", {
+        questionId: q.id,
+        questionIndex: currentIndex + 1,
+        word: q.word,
+        chosen: opt,
+        correct: true,
+        isFirstTry: firstTry
+      });
+
+      btn.classList.add("correct");
+      btn.setAttribute("aria-pressed", "true");
+
+      // 填充空缺
+      el.sentence.innerHTML = sentenceHtml(q.sentence, q.answerForm || q.word);
+
+      // 禁用所有选项
+      var all = el.options.querySelectorAll(".option");
+      for (var i = 0; i < all.length; i++) { all[i].disabled = true; }
+
+      // 解析展示
+      showAnswerDetails(q);
+
+      el.btnNext.hidden = false;
+      el.btnNext.textContent = (currentIndex < questions.length - 1) ? "下一题" : "查看学习成果";
+    } else {
+      // 答错
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+
+      if (!rs.hasErred) {
+        rs.hasErred = true;
+        wrongWords.push(q);
+      }
+
+      el.feedback.innerHTML = '<p class="feedback-wrong">✗ 再试一次，注意句子中的情境线索。</p>';
+
+      logEvent("question_answer", {
+        questionId: q.id,
+        questionIndex: currentIndex + 1,
+        word: q.word,
+        chosen: opt,
+        correct: false,
+        isFirstTry: false
+      });
+    }
+  }
+
+  function showAnswerDetails(q) {
+    var html = '';
+    html += '<div class="answer-panel">';
+    html += '<div class="answer-word">' + q.word;
+    if (q.phonetic) {
+      html += ' <span class="phonetic">' + q.phonetic + '</span>';
+    }
+    if (q.partOfSpeech) {
+      html += ' <span class="pos">' + q.partOfSpeech + '</span>';
+    }
+    html += '</div>';
+    html += '<div class="answer-meaning">' + q.meaning + '</div>';
+    html += '<div class="answer-sentence">' + sentenceHtml(q.sentence, q.answerForm || q.word) + '</div>';
+    html += '<div class="answer-translation">' + q.translation + '</div>';
+    if (q.note) {
+      html += '<div class="answer-note">' + q.note + '</div>';
+    }
+    html += '</div>';
+    el.feedback.innerHTML = html;
+    SpeechPractice.mount(el.feedback, { id: 'word-' + q.id, title: '听单词，读单词', text: q.word, filename: 'word-' + q.id });
+    SpeechPractice.mount(el.feedback, { id: 'example-' + q.id, title: '例句朗读', text: q.sentence.replace(/______/g, q.answerForm || q.word), filename: 'example-' + q.id });
+  }
+
+  function showResult() {
+    var total = questions.length;
+    var rate = Math.round((firstTryCorrect / total) * 100);
+
+    logEvent("quiz_complete", {
+      total: total,
+      correctCount: firstTryCorrect,
+      rate: rate,
+      wrongWords: wrongWords.map(function (w) { return w.word; })
+    });
+
+    el.scoreCorrect.textContent = firstTryCorrect + " / " + total;
+    el.scoreRate.textContent = rate + "%";
+
+    if (wrongWords.length === 0) {
+      el.wrongList.innerHTML = '<p class="all-correct">本轮全部首次答对，做得很好！</p>';
+    } else {
+      var html = '<h3>本轮答错过的词汇</h3><ul>';
+      wrongWords.forEach(function (w) {
+        html += '<li><span class="w-word">' + w.word + '</span>' +
+                (w.partOfSpeech ? '<span class="w-pos">' + w.partOfSpeech + '</span>' : '') +
+                '<span class="w-meaning">' + w.meaning + '</span></li>';
+      });
+      html += '</ul>';
+      el.wrongList.innerHTML = html;
+    }
+
+    showPage("result");
+  }
+
+  el.btnStart.addEventListener("click", startQuiz);
+
+  el.btnNext.addEventListener("click", function () {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  el.btnRestart.addEventListener("click", startQuiz);
+
+  el.btnHome.addEventListener("click", function () {
+    resetRound();
+    showPage("home");
+  });
+
+  // 首次打开只显示首页
+  showPage("home");
+})();
+</script>
+
+
+
+<script>
+(function () {
+  "use strict";
+
+  var openBtn = document.getElementById("btn-admin");
+  var loginOverlay = document.getElementById("admin-overlay");
+  var panelOverlay = document.getElementById("admin-panel-overlay");
+  var passwordEl = document.getElementById("admin-password");
+  var errorEl = document.getElementById("admin-error");
+  var loginBtn = document.getElementById("admin-login");
+  var cancelBtn = document.getElementById("admin-cancel");
+  var summaryEl = document.getElementById("admin-summary");
+  var downloadBtn = document.getElementById("admin-download");
+  var refreshBtn = document.getElementById("admin-refresh");
+  var closePanelBtn = document.getElementById("admin-close-panel");
+
+  function showLogin() {
+    errorEl.textContent = "";
+    passwordEl.value = "";
+    panelOverlay.hidden = true;
+    loginOverlay.hidden = false;
+    passwordEl.focus();
+  }
+
+  function hideLogin() { loginOverlay.hidden = true; }
+
+  openBtn.addEventListener("click", showLogin);
+  cancelBtn.addEventListener("click", hideLogin);
+
+  function login() {
+    var pw = passwordEl.value;
+    if (!pw) { errorEl.textContent = "请输入密码。"; return; }
+    errorEl.textContent = "";
+    loginBtn.disabled = true;
+    fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pw })
+    }).then(function (res) {
+      return res.json().then(function (d) {
+        if (!res.ok) { throw new Error(d.message || "登录失败"); }
+        return d;
+      });
+    }).then(function () {
+      hideLogin();
+      showPanel();
+    }).catch(function (err) {
+      errorEl.textContent = err.message || "登录失败";
+    }).finally(function () {
+      loginBtn.disabled = false;
+    });
+  }
+
+  loginBtn.addEventListener("click", login);
+  passwordEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); login(); }
+  });
+
+  function showPanel() {
+    panelOverlay.hidden = false;
+    loadSummary();
+  }
+
+  function loadSummary() {
+    summaryEl.textContent = "加载中…";
+    fetch("/api/admin/summary").then(function (res) {
+      if (res.status === 401) {
+        showLogin();
+        throw new Error("登录已过期");
+      }
+      if (!res.ok) { throw new Error("加载失败"); }
+      return res.json();
+    }).then(function (s) {
+      summaryEl.innerHTML =
+        '<div class="row"><span>记录总数</span><strong>' + s.totalRecords + '</strong></div>' +
+        '<div class="row"><span>学生编号数</span><strong>' + s.studentCount + '</strong></div>' +
+        '<div class="row"><span>登录（会话）次数</span><strong>' + s.sessionCount + '</strong></div>' +
+        '<div class="row"><span>完成练习次数</span><strong>' + s.quizCompleteCount + '</strong></div>';
+    }).catch(function (err) {
+      if (err.message !== "登录已过期") { summaryEl.textContent = "加载失败，请刷新重试。"; }
+    });
+  }
+
+  refreshBtn.addEventListener("click", loadSummary);
+
+  downloadBtn.addEventListener("click", function () {
+    window.location.href = "/api/admin/export.xlsx";
+  });
+
+  closePanelBtn.addEventListener("click", function () {
+    panelOverlay.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "text": "The room is already prepaid. Thank you for your loyalty as our platinum member. We can offer an early check-in for you.",
+    "chinese": "房间已经预付了。感谢您作为我们的白金会员一直以来的支持。我们可以为您提供提前入住服务。",
+    "keywords": [
+      "prepaid",
+      "loyalty",
+      "platinum member",
+      "early check-in"
+    ],
+    "parts": [
+      {
+        "label": "第一段",
+        "text": "The room is already prepaid."
+      },
+      {
+        "label": "第二段",
+        "text": "Thank you for your loyalty as our platinum member."
+      },
+      {
+        "label": "第三段",
+        "text": "We can offer an early check-in for you."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "text": "Here is the hotel guest registration card. As you have the membership, your address is already in our system. Could you confirm if the address information associated with membership is correct?",
+    "chinese": "这是酒店宾客登记卡。由于您是会员，您的地址已经录入我们的系统。您能确认一下与会员资格相关联的地址信息是否正确吗？",
+    "keywords": [
+      "guest registration card",
+      "membership",
+      "address",
+      "confirm",
+      "system"
+    ],
+    "parts": [
+      {
+        "label": "第一段",
+        "text": "Here is the hotel guest registration card."
+      },
+      {
+        "label": "第二段",
+        "text": "As you have the membership, your address is already in our system."
+      },
+      {
+        "label": "第三段",
+        "text": "Could you confirm if the address information associated with membership is correct?"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "text": "Would you like everything on the same receipt or separate?",
+    "chinese": "您希望所有费用开在同一张收据上还是分开开？",
+    "keywords": [
+      "receipt",
+      "same",
+      "separate"
+    ],
+    "parts": null
+  }
+]

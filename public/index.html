@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>English Practice · 英语口语练习</title>
+  <link rel="stylesheet" href="/practice.css"><link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <main class="home-shell">
+    <a class="home-brand" href="/">English Practice <span>英语口语练习</span></a>
+    <section id="login-view" class="login-layout">
+      <div class="welcome">
+        <p class="eyebrow">LISTEN. SPEAK. IMPROVE.</p>
+        <h1>听一句，读一句。<br>让英语表达更自然。</h1>
+        <p>从旅游词汇到酒店前台对话，<br>跟着示范音频练习，回听自己的声音。</p>
+        <div class="steps"><span>01 听示范</span><span>02 开口读</span><span>03 看反馈</span></div>
+        <div class="sample"><p>“The room is already prepaid.”</p><div class="ep-legend"><span class="ep-green">● 识别一致</span><span class="ep-black">● 近似，需确认</span><span class="ep-red">● 不同或漏读</span></div><small>颜色反馈依据识别文字，供朗读练习参考。</small></div>
+      </div>
+      <div class="login-card">
+        <p class="eyebrow">WELCOME BACK</p><h2>学生登录</h2><p class="muted">输入学号，进入你的练习空间。</p>
+        <form id="login-form">
+          <label for="student-code">学号</label><input id="student-code" name="username" inputmode="numeric" autocomplete="username" placeholder="请输入完整学号" required pattern="[0-9]{1,32}" maxlength="32">
+          <label for="student-password">密码</label><input id="student-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+          <p id="login-error" class="login-error" role="alert"></p>
+          <button class="home-primary" id="login-button" type="submit">登录并开始练习 →</button>
+        </form>
+        <p class="login-hint">课堂统一密码：<strong>sl123456</strong></p>
+        <p class="login-hint">登录后将记录学号、使用时间及练习结果，供教师查看。</p>
+      </div>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-head"><div><p class="eyebrow">YOUR PRACTICE SPACE</p><h1>今天，从哪一项开始？</h1><p id="student-greeting" class="muted"></p></div><button id="logout" class="ep-button">退出登录</button></div>
+      <div class="course-grid">
+        <a class="course-card" href="/vocabulary/"><span class="course-number">01 / VOCABULARY</span><h2>旅游英语词汇</h2><p>10 个情境词汇 · 图片选择题<br>听单词、读例句，巩固表达。</p><strong>开始词汇练习 →</strong></a>
+        <a class="course-card teal" href="/sentences/"><span class="course-number">02 / SPEAKING</span><h2>酒店英语句子跟读</h2><p>3 组前台对话 · 分段与整句练习<br>示范音频、录音回放、逐词反馈。</p><strong>开始句子跟读 →</strong></a>
+      </div>
+      <p class="dashboard-note">建议使用 Chrome，或支持英文语音识别的 Edge。录音需允许麦克风；识别服务是否可用取决于浏览器与网络。免费反馈是文本匹配参考，不是专业发音测评。</p>
+    </section>
+    <footer>English Practice · 一次练习，一点进步 · <a href="/admin/">管理员入口</a></footer>
+  </main>
+  <script src="/telemetry.js?v=3"></script><script src="/home.js?v=3"></script>
+</body>
+</html>

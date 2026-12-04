@@ -1,0 +1,18 @@
+body { background:#f4f7f5; color:#253941; padding:18px 24px 50px; margin:0; font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif; }
+.sentence-page { max-width:900px; margin:auto; }
+.sentence-page header { padding:20px 0 16px; }
+.sentence-page h1 { font-size:29px; margin:8px 0; }
+.sentence-page header>p:last-child { color:#7b888d; }
+.sentence-kicker { color:#64827e; letter-spacing:2px; font-size:11px; font-weight:700; }
+.sentence-progress { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; background:white; border:1px solid #e1e8e5; padding:18px; border-radius:12px; font-size:13px; color:#61757c; margin:14px 0 26px; }
+.progress-track { width:100%; height:5px; background:#e4ede8; border-radius:5px; }
+#progress-fill { height:100%; width:0; background:#619684; border-radius:5px; transition:width .25s; }
+.sentence-heading { padding:24px; background:white; border:1px solid #dde7e2; border-radius:15px; }
+.sentence-heading h2 { font-size:19px; margin:0 0 10px; }
+.sentence-heading .sentence-original { font-size:19px; line-height:1.8; margin:10px 0; }
+.sentence-heading .sentence-chinese { color:#82918f; font-size:14px; }
+.sentence-modes { display:flex; gap:10px; margin-top:20px; }
+.sentence-modes button[aria-pressed="true"] { background:#2c6770; color:white; border-color:#2c6770; }
+.sentence-navigation { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 0; }
+.sentence-navigation span { color:#7a8a8e; font-size:13px; }
+@media(max-width:600px) { body{padding:12px 12px 36px;} .sentence-heading{padding:18px;} .sentence-page h1{font-size:24px;} .sentence-heading .sentence-original{font-size:17px;} }

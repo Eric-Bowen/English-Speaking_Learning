@@ -1,0 +1,13 @@
+{
+  "name": "english-practice",
+  "version": "3.0.0",
+  "private": true,
+  "description": "学号登录、旅游词汇与酒店英语朗读练习",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

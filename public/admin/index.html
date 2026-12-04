@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理员 · 学生使用数据</title><link rel="stylesheet" href="/practice.css"><link rel="stylesheet" href="/admin/admin.css"></head>
+<body>
+  <nav class="admin-top"><a class="ep-brand" href="/">English Practice</a><span>学生使用数据 · 管理员</span></nav>
+  <main>
+    <section id="admin-login-view" class="admin-login">
+      <p class="admin-eyebrow">TEACHER DASHBOARD</p><h1>管理员登录</h1><p class="ep-note">学生数据需要独立的管理员密码才能查看。</p>
+      <form id="admin-form"><label for="admin-password">管理员密码</label><input id="admin-password" type="password" autocomplete="current-password" required placeholder="请输入管理员密码"><p id="admin-login-error" role="alert"></p><button class="ep-button ep-record" type="submit" id="admin-login-button">登录查看数据</button></form>
+      <p class="ep-note">默认管理员密码在启动窗口显示。线上部署请在后台设置 ADMIN_PASSWORD。</p>
+    </section>
+    <section id="admin-dashboard" hidden>
+      <div class="admin-heading"><div><p class="admin-eyebrow">CLASSROOM INSIGHTS</p><h1>学生使用数据</h1><p id="storage-status" class="ep-note"></p></div><button class="ep-button" id="admin-logout">退出管理员</button></div>
+      <form id="filter-form" class="admin-filters"><label>学号<input name="studentCode" inputmode="numeric" placeholder="全部学生" maxlength="32" pattern="[0-9]{1,32}"></label><label>开始日期<input name="from" type="date"></label><label>结束日期<input name="to" type="date"></label><button class="ep-button ep-record" type="submit">查询</button><button class="ep-button" type="button" id="reset-filter">重置</button></form>
+      <p id="admin-error" role="alert"></p>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="admin-toolbar"><h2>按学生汇总</h2><button class="ep-button ep-record" id="export-xlsx">导出 Excel（.xlsx）</button><button class="ep-button" id="export-csv">导出 CSV</button></div>
+      <p class="ep-note">导出包含当前筛选范围的学生汇总、使用明细、逐词反馈。时间均为北京时间；使用分钟是前台活动估计值，文本匹配不是专业发音分数。</p>
+      <div class="admin-table-wrap"><table><thead><tr><th>学号</th><th>登录次数</th><th>有效分钟</th><th>示范播放</th><th>答题提交</th><th>提交正确率</th><th>完成词汇轮数</th><th>朗读次数</th><th>平均文本匹配</th><th>最近活动</th></tr></thead><tbody id="students-body"></tbody></table></div>
+      <div class="admin-toolbar"><h2>最近使用记录</h2><button class="ep-button" id="refresh-data">刷新</button></div>
+      <div class="admin-table-wrap"><table><thead><tr><th>学号</th><th>时间</th><th>事件</th><th>页面</th><th>详情</th></tr></thead><tbody id="records-body"></tbody></table></div>
+      <p class="ep-note" id="record-count"></p>
+    </section>
+  </main><script src="/admin/admin.js?v=3"></script>
+</body></html>

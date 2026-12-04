@@ -1,0 +1,36 @@
+body { margin:0; padding:36px 28px; background:#f4f7f5; color:#20343e; font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif; }
+.home-shell { max-width:1080px; margin:auto; }
+.home-brand { display:flex; align-items:center; gap:14px; color:#244d5e; font-size:22px; font-weight:750; text-decoration:none; padding-bottom:30px; }
+.home-brand span { color:#7b8b91; font-size:13px; font-weight:400; border-left:1px solid #cbd7d9; padding-left:14px; }
+.login-layout { display:grid; grid-template-columns:1.25fr 1fr; gap:70px; align-items:center; min-height:610px; }
+.eyebrow { font-size:11px; font-weight:700; letter-spacing:2px; color:#57827e; }
+.welcome h1 { font-size:40px; line-height:1.45; letter-spacing:-1px; margin:18px 0; }
+.welcome>p:not(.eyebrow) { color:#6b7b80; font-size:16px; }
+.steps { display:flex; flex-wrap:wrap; gap:20px; margin:28px 0; font-size:13px; color:#3d6668; }
+.sample { border-left:3px solid #83b5a5; background:#eaf1eb; padding:17px 22px; border-radius:0 14px 14px 0; }
+.sample>p { font-size:20px; font-weight:600; margin:0 0 14px; }
+.sample small { color:#708179; }
+.login-card { background:#fff; border:1px solid #e2e9e5; padding:36px; border-radius:22px; box-shadow:0 14px 40px #20343e08; }
+.login-card h2 { font-size:27px; margin:6px 0; }
+.muted { color:#74828a; }
+form label { display:block; font-weight:600; font-size:14px; margin:22px 0 8px; }
+form input { width:100%; padding:13px 14px; border:1px solid #d6e0df; background:#fcfdfc; border-radius:9px; font:15px "Segoe UI","Microsoft YaHei",sans-serif; }
+form input:focus { outline:2px solid #88b8ab; outline-offset:1px; }
+.home-primary { width:100%; background:#295e69; border:0; color:#fff; border-radius:9px; padding:14px; cursor:pointer; font:600 15px "Segoe UI","Microsoft YaHei",sans-serif; }
+.home-primary:hover { background:#204e57; }
+.home-primary:disabled { opacity:0.6; }
+.login-error { color:#b62c32; min-height:24px; font-size:13px; margin:12px 0; }
+.login-hint { color:#7c898e; font-size:12px; text-align:center; margin:18px 0 0; }
+.dashboard-head { display:flex; justify-content:space-between; gap:20px; align-items:center; margin:44px 0 30px; }
+.dashboard-head h1 { font-size:31px; margin:10px 0; }
+.course-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.course-card { display:block; padding:34px; border:1px solid #e2e6d5; border-radius:20px; background:#f3f0e4; color:#485846; text-decoration:none; transition:transform .15s; }
+.course-card:hover { transform:translateY(-3px); }
+.course-card.teal { background:#e4efeb; border-color:#cfe0d9; color:#285c60; }
+.course-number { font-size:11px; letter-spacing:2px; }
+.course-card h2 { font-size:25px; margin:25px 0 12px; }
+.course-card p { color:#768379; margin-bottom:40px; }
+.course-card strong { font-size:14px; }
+.dashboard-note { color:#768589; font-size:13px; padding:24px 0; }
+footer { text-align:center; font-size:12px; color:#8d9a9c; margin-top:45px; }
+@media(max-width:760px) { body{padding:20px 18px;} .login-layout{grid-template-columns:1fr;gap:28px;min-height:0;} .welcome h1{font-size:30px;} .login-card{padding:26px;} .welcome>p:not(.eyebrow){font-size:14px;} .steps{margin:18px 0;} .sample{display:none;} .course-grid{grid-template-columns:1fr;} .home-brand{font-size:18px;} .dashboard-head h1{font-size:25px;} }
